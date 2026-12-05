@@ -52,7 +52,7 @@ PARK_KEYWORDS = ["東白鬚公園", "汐入公園", "東綾瀬公園" ,"舎人�
 
 ONLY_HOLIDAYS = True
 NEXT_WEEKS_TO_CHECK = 4
-MAX_TOTAL_RUNTIME_SEC = 300
+MAX_TOTAL_RUNTIME_SEC = 540
 JITTER_RANGE = (0.12, 0.35)
 
 URL = "https://kouen.sports.metro.tokyo.lg.jp/web/"
