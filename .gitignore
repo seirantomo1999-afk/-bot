@@ -5,6 +5,7 @@ token.json
 # Python
 __pycache__/
 *.pyc
+.daily-summary/
 
 # Cloudflare / Node
 node_modules/

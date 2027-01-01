@@ -53,28 +53,10 @@ def main():
     print("=== selenium_check.py finished ===")
     print("returncode:", result.returncode)
 
-    # 異常終了ならエラーメール
+    # 失敗メールは都度送らず、日次サマリにまとめる。workflowは成功扱いのまま。
     if result.returncode != 0:
-        subject = "【エラー】都立コート通知bot 失敗"
-        body = f"""selenium_check.py が異常終了しました。
-
-returncode: {result.returncode}
-
---- stdout ---
-{stdout or "(なし)"}
-
---- stderr ---
-{stderr or "(なし)"}
-"""
-        try:
-            send_text(service, subject, body[:7000])
-            print("Sent error email.")
-        except Exception as e:
-            print("[ERROR] Failed to send error email:", e)
-
-        sys.exit(0)  # ★workflowは成功扱い
-
-    # 正常終了（空きなしでもOK）
+        print(stdout or "(stdoutなし)")
+        print(stderr or "(stderrなし)")
     sys.exit(0)
 
 
