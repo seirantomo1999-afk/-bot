@@ -10,8 +10,6 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from gmail import get_service, send_text
-
 JST = timezone(timedelta(hours=9))
 API = "https://api.github.com"
 WORKFLOW_FILE = "notify.yml"
@@ -116,6 +114,7 @@ def main() -> int:
     if not token or "/" not in repository:
         raise RuntimeError("GitHub token and repository are required for the daily summary")
     counts = count_scans(repository, token, day)
+    from gmail import get_service, send_text
     service = get_service()
     subject = f"【日次】都立コート {day.isoformat()} 実行結果"
     send_text(service, subject, summary_body(day, counts))
